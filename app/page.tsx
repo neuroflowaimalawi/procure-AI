@@ -4,6 +4,8 @@ import { useState, useEffect } from 'react'
 import { supabase } from '@/lib/supabaseClient'
 import { Button } from '@/components/ui/button'
 import { useRouter } from 'next/navigation'
+import Link from 'next/link'
+import Image from 'next/image'
 
 // ─── Background orbs ──────────────────────────────────────────────────────────
 function BgDecor() {
@@ -68,10 +70,16 @@ export default function LoginPage() {
       <div style={{ position: 'relative', zIndex: 1, width: 340 }}>
 
         {/* Logo mark */}
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', marginBottom: 28 }}>
-          <div style={{ width: 36, height: 36, borderRadius: 9, background: 'linear-gradient(135deg,#8b5cf6,#6366f1)', boxShadow: '0 4px 14px rgba(139,92,246,0.35)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16, marginBottom: 12 }}>✦</div>
-          <div style={{ fontSize: 16, fontWeight: 800, color: '#111827', letterSpacing: '-0.01em' }}>ProcureAI</div>
-          <div style={{ fontSize: 11, color: '#9ca3af', marginTop: 3 }}>Sign in to your workspace</div>
+        <div className='w-full flex items-center'>
+          <Link href="/" style={{ textDecoration: 'none' }}>
+            <Image
+              src="/procureAI_logo_transparent.png"
+              alt="procureAI logo"
+              width={50}
+              height={10}
+              priority
+            />
+          </Link>
         </div>
 
         {/* Card */}
